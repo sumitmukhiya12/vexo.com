@@ -1,0 +1,865 @@
+/* Dashboard.css - Fully Responsive for All Devices */
+
+@import url("https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@400;600;700;800;900&family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap");
+@import url("https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css");
+
+/* ==================== MAIN CONTAINER ==================== */
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 32px;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0a0a0a 0%, #0f0f0f 100%);
+  min-height: 100vh;
+}
+
+/* ==================== MOBILE HEADER (no sticky, no border) ==================== */
+.dashboard-header {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: transparent;
+  /* position: sticky; removed */
+  z-index: 100;
+  border-bottom: none;
+}
+
+.dashboard-header .logo h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  font-family: 'Baloo Tamma 2', cursive;
+  margin: 0;
+  color: #ffffff;
+}
+.dashboard-header .logo h1 span {
+  color: #00ff9d;
+}
+
+.dashboard-header .menu-icon {
+  font-size: 2rem;
+  cursor: pointer;
+  color: #ffffff;
+  padding: 8px;
+  transition: all 0.3s ease;
+}
+
+.dashboard-header .menu-icon:hover {
+  color: #00ff9d;
+  transform: scale(1.05);
+}
+
+/* ==================== INTRO - LANDING PAGE STYLE ==================== */
+.dashboard-intro {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.dashboard-intro h1 {
+  font-family: 'Baloo Tamma 2', cursive;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.dashboard-intro h1 span {
+  color: #00ff9d;
+}
+
+/* ==================== PROMPT AREA ==================== */
+.prompt-area {
+  position: relative;
+  width: 100%;
+  background: #141414;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.prompt-area textarea {
+  width: 100%;
+  min-height: 280px;
+  resize: none;
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1.6;
+  padding: 24px 24px 100px 24px;
+  border-radius: 24px;
+  border: none;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+.prompt-area textarea::placeholder {
+  color: #666666;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Video Preview - Small thumbnail next to upload button */
+.video-preview {
+  position: absolute;
+  bottom: 24px;
+  left: 90px;
+  width: 50px;
+  height: 50px;
+  border-radius: 10%;
+  overflow: hidden;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  animation: slideUp 0.3s ease;
+  z-index: 10;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.video-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Remove Button - Small cross on thumbnail */
+.remove-video-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.remove-video-btn:hover {
+  transform: scale(1.1);
+  background: #ff0000;
+}
+
+/* Prompt Buttons */
+.prompt-actions {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.prompt-add-btn,
+.prompt-submit-btn {
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.prompt-add-btn {
+  background-color: #1f1f1f;
+  color: #aaaaaa;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.prompt-add-btn:hover {
+  background-color: #2a2a2a;
+  color: #00ff9d;
+  transform: translateY(-2px);
+}
+
+.prompt-add-btn input {
+  display: none;
+}
+
+.prompt-submit-btn {
+  background-color: #00ff9d;
+  color: #0a0a0a;
+}
+
+.prompt-submit-btn:hover {
+  background-color: #00e68a;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 255, 157, 0.3);
+}
+
+/* ==================== BEST VIDEOS SECTION ==================== */
+.dashboard-best-videos {
+  width: 100%;
+}
+
+.dashboard-best-videos h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 32px;
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+  display: inline-block;
+}
+
+.dashboard-best-videos h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: #00ff9d;
+  border-radius: 2px;
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.dashboard-best-videos video {
+  width: 100%;
+  height: 450px;
+  background-color: #141414;
+  border-radius: 16px;
+  border: none;
+  object-fit: cover;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.dashboard-best-videos video:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+
+/* Large Tablets & Small Laptops (992px - 1200px) */
+@media (min-width: 992px) and (max-width: 1200px) {
+  .dashboard-main {
+    padding: 36px 28px;
+    gap: 50px;
+  }
+  
+  .dashboard-intro h1 {
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+  }
+  
+  .videos-grid {
+    gap: 24px;
+  }
+  
+  .dashboard-best-videos video {
+    height: 420px;
+  }
+  
+  .dashboard-best-videos h1 {
+    font-size: 1.6rem;
+    margin-bottom: 28px;
+  }
+}
+
+/* Tablets (768px - 992px) */
+@media (min-width: 768px) and (max-width: 992px) {
+  .dashboard-main {
+    padding: 28px 20px;
+    gap: 45px;
+    max-width: 900px;
+  }
+  
+  .dashboard-intro h1 {
+    font-size: clamp(2.2rem, 5vw, 3rem);
+  }
+  
+  .prompt-area {
+    border-radius: 20px;
+  }
+  
+  .prompt-area textarea {
+    min-height: 260px;
+    padding: 20px 20px 90px 20px;
+    border-radius: 20px;
+  }
+  
+  .prompt-actions {
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+  }
+  
+  .prompt-add-btn,
+  .prompt-submit-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+  }
+  
+  .video-preview {
+    bottom: 20px;
+    left: 82px;
+    width: 48px;
+    height: 48px;
+  }
+  
+  .videos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .dashboard-best-videos video {
+    height: 400px;
+  }
+  
+  .dashboard-best-videos h1 {
+    font-size: 1.5rem;
+    margin-bottom: 28px;
+  }
+}
+
+/* Small Tablets (585px - 768px) */
+@media (min-width: 585px) and (max-width: 768px) {
+  .dashboard-main {
+    padding: 20px 16px;
+    gap: 35px;
+  }
+  
+  .dashboard-header {
+    display: flex;
+    padding: 14px 20px;
+  }
+  
+  .dashboard-intro h1 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+  }
+  
+  .prompt-area {
+    border-radius: 16px;
+  }
+  
+  .prompt-area textarea {
+    min-height: 240px;
+    padding: 18px 18px 85px 18px;
+    font-size: 0.95rem;
+    border-radius: 16px;
+  }
+  
+  .prompt-actions {
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+  }
+  
+  .prompt-add-btn,
+  .prompt-submit-btn {
+    width: 46px;
+    height: 46px;
+    font-size: 1.3rem;
+  }
+  
+  .video-preview {
+    bottom: 18px;
+    left: 78px;
+    width: 46px;
+    height: 46px;
+  }
+  
+  .videos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  
+  .dashboard-best-videos video {
+    height: 370px;
+  }
+  
+  .dashboard-best-videos h1 {
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+  }
+}
+
+/* Mobile Landscape (480px - 585px) */
+@media (min-width: 480px) and (max-width: 585px) {
+  .dashboard-main {
+    padding: 16px 14px;
+    gap: 30px;
+  }
+  
+  .dashboard-header {
+    display: flex;
+    padding: 12px 16px;
+  }
+  
+  .dashboard-header .logo h1 {
+    font-size: 1.6rem;
+  }
+  
+  .dashboard-intro h1 {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+  }
+  
+  .prompt-area {
+    border-radius: 14px;
+  }
+  
+  .prompt-area textarea {
+    min-height: 220px;
+    padding: 16px 16px 80px 16px;
+    font-size: 0.9rem;
+    border-radius: 14px;
+  }
+  
+  .prompt-actions {
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+  }
+  
+  .prompt-add-btn,
+  .prompt-submit-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+  }
+  
+  .video-preview {
+    bottom: 16px;
+    left: 74px;
+    width: 44px;
+    height: 44px;
+  }
+  
+  .videos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  
+  .dashboard-best-videos video {
+    height: 340px;
+  }
+  
+  .dashboard-best-videos h1 {
+    font-size: 1.3rem;
+    margin-bottom: 28px;
+  }
+}
+
+/* Mobile Portrait (up to 480px) */
+@media (max-width: 480px) {
+  .dashboard-main {
+    padding: 12px 10px;
+    gap: 28px;
+  }
+  
+  .dashboard-header {
+    display: flex;
+    padding: 10px 14px;
+  }
+  
+  .dashboard-header .logo h1 {
+    font-size: 1.5rem;
+  }
+  
+  .dashboard-header .menu-icon {
+    font-size: 1.7rem;
+  }
+  
+  .dashboard-intro h1 {
+    font-size: clamp(1.8rem, 7vw, 2.2rem);
+  }
+  
+  .prompt-area {
+    border-radius: 12px;
+  }
+  
+  .prompt-area textarea {
+    min-height: 200px;
+    padding: 14px 14px 75px 14px;
+    font-size: 0.85rem;
+    border-radius: 12px;
+  }
+  
+  .prompt-actions {
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+  }
+  
+  .prompt-add-btn,
+  .prompt-submit-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+  
+  .video-preview {
+    bottom: 14px;
+    left: 70px;
+    width: 42px;
+    height: 42px;
+  }
+  
+  .remove-video-btn {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    top: -4px;
+    right: -4px;
+  }
+  
+  .videos-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  .dashboard-best-videos video {
+    height: 330px;
+  }
+  
+  .dashboard-best-videos h1 {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+  }
+}
+
+/* Extra Small Mobile (up to 380px) */
+@media (max-width: 380px) {
+  .dashboard-main {
+    padding: 10px 8px;
+    gap: 25px;
+  }
+  
+  .dashboard-header {
+    padding: 10px 12px;
+  }
+  
+  .dashboard-header .logo h1 {
+    font-size: 1.3rem;
+  }
+  
+  .dashboard-intro h1 {
+    font-size: 1.4rem;
+  }
+  
+  .prompt-area {
+    border-radius: 10px;
+  }
+  
+  .prompt-area textarea {
+    min-height: 190px;
+    padding: 12px 12px 70px 12px;
+    font-size: 0.8rem;
+    border-radius: 10px;
+  }
+  
+  .prompt-add-btn,
+  .prompt-submit-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+  
+  .video-preview {
+    left: 66px;
+    width: 40px;
+    height: 40px;
+  }
+  
+  .videos-grid {
+    gap: 10px;
+  }
+  
+  .dashboard-best-videos video {
+    height: 300px;
+  }
+  
+  .dashboard-best-videos h1 {
+    font-size: 1rem;
+    margin-bottom: 22px;
+  }
+  
+  .dashboard-best-videos h1::after {
+    width: 40px;
+    bottom: -6px;
+  }
+}
+
+/* Landscape orientation on mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .dashboard-main {
+    padding: 12px 20px;
+    gap: 30px;
+  }
+  
+  .dashboard-header {
+    display: flex;
+  }
+  
+  .dashboard-intro h1 {
+    font-size: 2.6rem;
+  }
+  
+  .prompt-area {
+    border-radius: 12px;
+  }
+  
+  .prompt-area textarea {
+    min-height: 180px;
+    border-radius: 12px;
+  }
+  
+  .videos-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  
+  .dashboard-best-videos video {
+    height: 260px;
+  }
+  
+  .dashboard-best-videos h1 {
+    margin-bottom: 22px;
+  }
+}
+
+/* ==================== MOBILE MENU (consistent padding, hover on projects) ==================== */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-menu-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-menu-panel {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 80%;
+  max-width: 320px;
+  height: 100vh;
+  background: linear-gradient(135deg, #0f0f0f 0%, #080808 100%);
+  backdrop-filter: blur(20px);
+  z-index: 201;
+  padding: 80px 24px 32px;
+  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  border-left: none;
+}
+
+.mobile-menu-panel.open {
+  right: 0;
+}
+
+/* Close button - transparent background, no border */
+.close-menu {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 28px;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.close-menu:hover {
+  transform: rotate(90deg);
+}
+
+/* Menu content – consistent left padding for all items (no negative margins) */
+.mobile-menu-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  flex: 1;
+  padding-left: 16px;  /* unified left padding */
+  padding-right: 8px;
+}
+
+/* New Project button – aligns with other text */
+.mobile-new-project .new-project-btn {
+  background: linear-gradient(135deg, #00ff9d 0%, #00e68a 100%);
+  color: #0a0a0a;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: -15px;
+}
+
+/* Your Projects label – small gap, no border-bottom */
+.mobile-user-projects .projects-label {
+  color: #888888;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;  /* enable click to expand/collapse */
+  background: transparent;
+  border-bottom: none;
+}
+
+/* Projects list – scrollable */
+.mobile-projects-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Project items – hover effect on PC, active on mobile */
+.mobile-project-item {
+  padding: 10px 12px;
+  color: #aaaaaa;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+/* PC hover effect */
+@media (hover: hover) {
+  .mobile-project-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    transform: translateX(4px);
+  }
+}
+
+/* Mobile active (tap) effect */
+.mobile-project-item:active {
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(0.98);
+}
+
+.mobile-project-item i {
+  color: #00ff9d;
+  font-size: 1.1rem;
+}
+
+/* Settings – placed at bottom with border-top for separation */
+.mobile-setting {
+  margin-top: auto;
+  padding-bottom: 800px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 16px;
+}
+
+.mobile-setting p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #888888;
+  font-weight: 500;
+  padding: 8px 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 0;
+}
+
+.mobile-setting p:hover {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* ==================== INCREASE HEADER LOGO & MENU ICON SIZE ON MOBILE/TABLET ==================== */
+@media (max-width: 768px) {
+  .dashboard-header .logo h1 {
+    font-size: 2rem;
+  }
+  .dashboard-header .menu-icon {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header .logo h1 {
+    font-size: 1.8rem;
+  }
+  .dashboard-header .menu-icon {
+    font-size: 2rem;
+  }
+}
+
+/* Hover effects for touch devices (only for buttons) */
+@media (hover: none) {
+  .prompt-add-btn:active,
+  .prompt-submit-btn:active,
+  .dashboard-header .menu-icon:active,
+  .dashboard-best-videos video:active {
+    transform: scale(0.95);
+  }
+  
+  .remove-video-btn:active {
+    transform: scale(0.95);
+  }
+}

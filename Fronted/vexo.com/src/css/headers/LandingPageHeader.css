@@ -1,0 +1,352 @@
+:root {
+  --landing-page-header-background: #000000;
+  --brand-color: #00ff9d;
+  --brand-font-family: "Baloo Tamma 2", system-ui;
+  --landing-page-header-font-color: #ffffff;
+  --landing-page-header-fonts-style: "Poppins", sans-serif;
+}
+body,
+html {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--landing-page-header-background);
+}
+
+/* ========================
+   Header
+======================== */
+.landing-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+  background-color: var(--landing-page-header-background);
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+  color: var(--landing-page-header-font-color);
+}
+
+/* Brand LOGO */
+.landing-page-header .brand-name h1 {
+  font-family: var(--brand-font-family);
+  font-weight: 900;
+  font-size: 2.5rem;
+  color: var(--brand-color);
+  letter-spacing: 2px;
+}
+/* Right header content */
+.right-header-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Pages - with subtle underline effect*/
+.right-header-content .pages {
+  display: flex;
+  gap: 30px;
+}
+
+.right-header-content .pages p {
+  cursor: pointer;
+  position: relative;
+  font-weight: 500;
+  font-family: var(--landing-page-header-fonts-style);
+  font-size: 1.1rem;
+  transition: color 0.25s ease;
+}
+
+/* Subtle underline effect */
+.hover-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background-color: var(--brand-color);
+  transition: width 0.25s ease;
+}
+
+.hover-underline:hover::after {
+  width: 100%;
+}
+
+.hover-underline:hover {
+  color: var(--brand-color);
+}
+
+/* Get Started button */
+.getstarted {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.get-started {
+  padding: 10px 24px;
+  border-radius: 6px;
+  background-color: var(--brand-color);
+  color: #0a0a0a;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition:
+    opacity 0.2s ease,
+    transform 0.1s ease;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+}
+
+/* Subtle button hover */
+.get-started:hover {
+  opacity: 0.8;
+}
+
+/* Active/click effect */
+.get-started:active {
+  transform: scale(0.98);
+}
+
+/* Hamburger icon */
+.right-header-content i.ri-menu-5-line {
+  display: none;
+  font-size: 2.2rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.right-header-content i.ri-menu-5-line:hover {
+  opacity: 0.7;
+}
+
+.right-header-content i.ri-menu-5-line:active {
+  transform: scale(0.95);
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 70%;
+  max-width: 320px;
+  height: 100vh;
+  background-color: rgba(10, 10, 10, 0.98);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  padding: 60px 24px 30px;
+  gap: 35px;
+  transition: right 0.3s ease-in-out;
+  z-index: 200;
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+}
+
+.mobile-menu.open {
+  right: 0;
+}
+
+/* Close icon */
+.menu-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 28px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.menu-close:hover {
+  opacity: 0.7;
+}
+
+.menu-close:active {
+  transform: scale(0.95);
+}
+
+/* Mobile menu pages - BIGGER */
+.menu-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.menu-pages p {
+  font-size: 1.3rem;
+  cursor: pointer;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  padding: 10px 0;
+  display: inline-block;
+  width: fit-content;
+  transition: color 0.25s ease;
+}
+
+/* Subtle underline effect for mobile menu */
+.menu-pages p::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 0%;
+  height: 2px;
+  background-color: var(--brand-color);
+  transition: width 0.25s ease;
+}
+
+.menu-pages p:hover::after {
+  width: 40%;
+}
+
+/* Very subtle color change on hover for mobile */
+.menu-pages p:hover {
+  color: var(--brand-color);
+}
+
+/* Active click effect for mobile */
+.menu-pages p:active {
+  transform: translateX(3px);
+}
+
+.mobile-menu .get-started {
+  width: 100%;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 500;
+  padding: 12px;
+  font-size: 1rem;
+}
+
+.mobile-menu .get-started:hover {
+  opacity: 0.8;
+}
+
+.mobile-menu .get-started:active {
+  transform: scale(0.98);
+}
+
+/* Add LESS padding to main content */
+main,
+.landing-main-container {
+  padding-top: 0px !important;
+}
+
+/* ======================
+   Responsive Breakpoints
+====================== */
+@media (max-width: 992px) {
+  .landing-page-header {
+    padding: 12px 24px;
+  }
+
+  .landing-page-header .brand-name h1 {
+    font-size: 2.2rem;
+  }
+
+  .right-header-content {
+    gap: 30px;
+  }
+
+  .right-header-content .pages {
+    gap: 25px;
+  }
+
+  .right-header-content .pages p {
+    font-size: 1rem;
+  }
+
+  .get-started {
+    padding: 8px 20px;
+    font-size: 0.95rem;
+  }
+
+  main,
+  .landing-main-container {
+    padding-top: 15px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .landing-page-header {
+    padding: 12px 20px;
+  }
+
+  .landing-page-header .brand-name h1 {
+    font-size: 2rem;
+  }
+
+  .right-header-content .pages {
+    display: none;
+  }
+
+  .right-header-content i.ri-menu-5-line {
+    display: block;
+  }
+
+  .getstarted .get-started {
+    display: none;
+  }
+
+  .mobile-menu {
+    width: 75%;
+  }
+
+  main,
+  .landing-main-container {
+    padding-top: 0px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-page-header {
+    padding: 10px 16px;
+  }
+
+  .landing-page-header .brand-name h1 {
+    font-size: 1.8rem;
+  }
+
+  .right-header-content i.ri-menu-5-line {
+    font-size: 2rem;
+  }
+
+  .mobile-menu {
+    width: 85%;
+    padding: 55px 20px 25px;
+  }
+
+  .menu-pages p {
+    font-size: 1.2rem;
+  }
+
+  .menu-close {
+    font-size: 24px;
+    top: 18px;
+    right: 20px;
+  }
+
+  main,
+  .landing-main-container {
+    padding-top: 5px !important;
+  }
+}
+
+/* Landscape mode fix for mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .mobile-menu {
+    padding: 40px 20px 20px;
+    gap: 20px;
+  }
+
+  .menu-pages {
+    gap: 15px;
+  }
+
+  .menu-pages p {
+    font-size: 1.1rem;
+    padding: 6px 0;
+  }
+}

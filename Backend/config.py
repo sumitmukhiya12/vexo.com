@@ -1,0 +1,1 @@
+# Store sensitive info safely – like API keys, database passwords, secret keys. all those info that are sensective

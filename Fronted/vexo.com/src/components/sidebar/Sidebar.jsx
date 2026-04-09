@@ -20,25 +20,21 @@ const Sidebar = () => {
 
   return (
     <div className="dashboard-sidebar">
-      {/* Fixed top section */}
       <div className="sidebar-fixed-top">
-        {/* Logo */}
         <div className="brand">
           <h1>
             V<span>E</span>XO
           </h1>
         </div>
 
-        {/* New Project */}
         <div className="new-project">
-          <button className="new-project-btn">
-            <i className="ri-add-circle-line"></i>
+          <button type="button" className="new-project-btn">
+            <i className="ri-quill-pen-ai-fill"></i>
             New Project
           </button>
         </div>
       </div>
 
-      {/* Scrollable projects section */}
       <div className="user-projects">
         <p
           className="projects-label"
@@ -63,7 +59,6 @@ const Sidebar = () => {
         )}
       </div>
 
-      {/* Settings (fixed at bottom) */}
       <div className="setting">
         <p>
           <i className="ri-settings-line"></i>

@@ -1,7 +1,7 @@
-// LandingPageHeader.jsx
 import "../../css/headers/LandingPageHeader.css";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import SlideMenu from "../navigation/SlideMenu.jsx";
 
 const LandingPageHeader = () => {
   const navigate = useNavigate();
@@ -10,41 +10,44 @@ const LandingPageHeader = () => {
   return (
     <div className="landing-page-header">
       <div className="brand-name">
-        <h1>V<span>E</span>XO</h1>
+        <h1>
+          V<span>E</span>XO
+        </h1>
       </div>
+
       <div className="right-header-content">
         <div className="pages">
           <p className="hover-underline">How to use</p>
           <p className="hover-underline">Features</p>
           <p className="hover-underline">Pricing</p>
         </div>
+
         <div className="getstarted">
-          <button className="get-started" onClick={() => navigate("/signup")}>
+          <button type="button" className="get-started" onClick={() => navigate("/signup")}>
             Get Started
           </button>
-          <i
-            className="ri-menu-5-line"
-            onClick={() => setMenuOpen(!menuOpen)}
-          ></i>
+          <button
+            type="button"
+            className="menu-toggle"
+            onClick={() => setMenuOpen((value) => !value)}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+          >
+            <i className="ri-menu-5-line"></i>
+          </button>
         </div>
       </div>
-      <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
-        <i
-          className="ri-close-line menu-close"
-          onClick={() => setMenuOpen(false)}
-        ></i>
+
+      <SlideMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)}>
         <div className="menu-pages">
           <p onClick={() => setMenuOpen(false)}>How to use</p>
           <p onClick={() => setMenuOpen(false)}>Features</p>
           <p onClick={() => setMenuOpen(false)}>Pricing</p>
         </div>
-        <button
-          className="get-started"
-          onClick={() => navigate("/signup")}
-        >
+        <button type="button" className="get-started" onClick={() => navigate("/signup")}>
           Get Started
         </button>
-      </div>
+      </SlideMenu>
     </div>
   );
 };

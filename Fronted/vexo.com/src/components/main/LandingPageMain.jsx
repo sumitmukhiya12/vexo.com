@@ -1,13 +1,12 @@
-// LandingPageMain.jsx
 import "../../css/main/LandingPageMain.css";
 import { useNavigate } from "react-router-dom";
+import { showcaseVideos } from "../../utils/videoSamples.js";
 
 const LandingPageMain = () => {
   const navigate = useNavigate();
 
   return (
     <main className="landing-main-container">
-      {/* Intro Section */}
       <section className="landing-intro-section">
         <div className="landing-heading">
           <h1 className="landing-masked-text">
@@ -30,19 +29,11 @@ const LandingPageMain = () => {
         </div>
       </section>
 
-      {/* Demo Videos */}
       <section className="landing-demo-videos">
         <div className="landing-videos-grid">
-          <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsInline></video>
-          <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsInline></video>
-          <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsInline></video>
-          <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsInline></video>
-          <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsInline></video>
-          <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsInline></video>
-          <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsInline></video>
-          <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsInline></video>
-          <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsInline></video>
-          <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsInline></video>
+          {showcaseVideos.map((src) => (
+            <video key={src} src={src} muted loop playsInline autoPlay preload="auto" />
+          ))}
         </div>
       </section>
     </main>

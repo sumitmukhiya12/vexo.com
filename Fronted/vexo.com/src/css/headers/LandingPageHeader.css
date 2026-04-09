@@ -1,48 +1,43 @@
-:root {
-  --landing-page-header-background: #000000;
-  --brand-color: #00ff9d;
-  --brand-font-family: "Baloo Tamma 2", system-ui;
-  --landing-page-header-font-color: #ffffff;
-  --landing-page-header-fonts-style: "Poppins", sans-serif;
-}
-body,
-html {
+@import url("https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap");
+
+html,
+body {
   width: 100%;
   min-height: 100%;
-  background-color: var(--landing-page-header-background);
+  background-color: var(--color-bg);
 }
 
-/* ========================
-   Header
-======================== */
 .landing-page-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 30px;
-  background-color: var(--landing-page-header-background);
-  max-width: 1600px;
+  padding: 20px 28px;
+  max-width: 1200px;
   margin: 0 auto;
   width: 100%;
-  color: var(--landing-page-header-font-color);
+  color: var(--color-text);
+  background-color: var(--color-bg);
 }
 
-/* Brand LOGO */
 .landing-page-header .brand-name h1 {
-  font-family: var(--brand-font-family);
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: 2.5rem;
-  color: var(--brand-color);
+  color: var(--color-accent);
   letter-spacing: 2px;
+  margin: 0;
 }
-/* Right header content */
+
+.landing-page-header .brand-name h1 span {
+  color: var(--color-text);
+}
+
 .right-header-content {
   display: flex;
   align-items: center;
   gap: 40px;
 }
 
-/* Pages - with subtle underline effect*/
 .right-header-content .pages {
   display: flex;
   gap: 30px;
@@ -52,12 +47,11 @@ html {
   cursor: pointer;
   position: relative;
   font-weight: 500;
-  font-family: var(--landing-page-header-fonts-style);
+  font-family: var(--font-body);
   font-size: 1.1rem;
   transition: color 0.25s ease;
 }
 
-/* Subtle underline effect */
 .hover-underline::after {
   content: "";
   position: absolute;
@@ -65,7 +59,7 @@ html {
   bottom: -4px;
   width: 0%;
   height: 2px;
-  background-color: var(--brand-color);
+  background-color: var(--color-accent);
   transition: width 0.25s ease;
 }
 
@@ -74,10 +68,9 @@ html {
 }
 
 .hover-underline:hover {
-  color: var(--brand-color);
+  color: var(--color-accent);
 }
 
-/* Get Started button */
 .getstarted {
   display: flex;
   align-items: center;
@@ -87,105 +80,70 @@ html {
 .get-started {
   padding: 10px 24px;
   border-radius: 6px;
-  background-color: var(--brand-color);
-  color: #0a0a0a;
+  background-color: var(--color-accent);
+  color: var(--color-accent-text);
   border: none;
   cursor: pointer;
   font-weight: 500;
   transition:
     opacity 0.2s ease,
     transform 0.1s ease;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
 }
 
-/* Subtle button hover */
 .get-started:hover {
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
-/* Active/click effect */
 .get-started:active {
   transform: scale(0.98);
 }
 
-/* Hamburger icon */
-.right-header-content i.ri-menu-5-line {
+.menu-toggle {
   display: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
   font-size: 2.2rem;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
-.right-header-content i.ri-menu-5-line:hover {
-  opacity: 0.7;
+.menu-toggle:hover {
+  opacity: 0.75;
 }
 
-.right-header-content i.ri-menu-5-line:active {
+.menu-toggle:active {
   transform: scale(0.95);
 }
 
-/* Mobile Menu */
-.mobile-menu {
-  position: fixed;
-  top: 0;
-  right: -100%;
-  width: 70%;
-  max-width: 320px;
-  height: 100vh;
-  background-color: rgba(10, 10, 10, 0.98);
-  backdrop-filter: blur(10px);
-  display: flex;
-  flex-direction: column;
-  padding: 60px 24px 30px;
-  gap: 35px;
-  transition: right 0.3s ease-in-out;
-  z-index: 200;
-  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
-}
-
-.mobile-menu.open {
-  right: 0;
-}
-
-/* Close icon */
-.menu-close {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  font-size: 28px;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-}
-
-.menu-close:hover {
-  opacity: 0.7;
-}
-
-.menu-close:active {
-  transform: scale(0.95);
-}
-
-/* Mobile menu pages - BIGGER */
 .menu-pages {
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: 22px;
 }
 
 .menu-pages p {
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   cursor: pointer;
   position: relative;
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-body);
   font-weight: 500;
   padding: 10px 0;
-  display: inline-block;
+  display: inline-flex;
   width: fit-content;
-  transition: color 0.25s ease;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
 }
 
-/* Subtle underline effect for mobile menu */
 .menu-pages p::after {
   content: "";
   position: absolute;
@@ -193,53 +151,43 @@ html {
   bottom: 2px;
   width: 0%;
   height: 2px;
-  background-color: var(--brand-color);
+  background-color: var(--color-accent);
   transition: width 0.25s ease;
 }
 
 .menu-pages p:hover::after {
-  width: 40%;
+  width: 100%;
 }
 
-/* Very subtle color change on hover for mobile */
 .menu-pages p:hover {
-  color: var(--brand-color);
+  color: var(--color-accent);
 }
 
-/* Active click effect for mobile */
 .menu-pages p:active {
   transform: translateX(3px);
 }
 
-.mobile-menu .get-started {
+.slide-menu-panel .get-started {
   width: 100%;
   text-align: center;
-  margin-top: 10px;
-  font-weight: 500;
+  margin-top: auto;
+  font-weight: 600;
   padding: 12px;
   font-size: 1rem;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
-.mobile-menu .get-started:hover {
-  opacity: 0.8;
+.slide-menu-panel .get-started:hover {
+  opacity: 0.85;
 }
 
-.mobile-menu .get-started:active {
-  transform: scale(0.98);
-}
-
-/* Add LESS padding to main content */
-main,
-.landing-main-container {
-  padding-top: 0px !important;
-}
-
-/* ======================
-   Responsive Breakpoints
-====================== */
 @media (max-width: 992px) {
   .landing-page-header {
-    padding: 12px 24px;
+    padding: 16px 30px;
   }
 
   .landing-page-header .brand-name h1 {
@@ -262,83 +210,63 @@ main,
     padding: 8px 20px;
     font-size: 0.95rem;
   }
-
-  main,
-  .landing-main-container {
-    padding-top: 15px !important;
-  }
 }
 
 @media (max-width: 768px) {
   .landing-page-header {
-    padding: 12px 20px;
+    padding: 16px 30px;
   }
 
   .landing-page-header .brand-name h1 {
-    font-size: 2rem;
+    font-size: 1.9rem;
   }
 
   .right-header-content .pages {
     display: none;
   }
 
-  .right-header-content i.ri-menu-5-line {
-    display: block;
-  }
-
   .getstarted .get-started {
     display: none;
   }
 
-  .mobile-menu {
-    width: 75%;
+  .menu-toggle {
+    display: inline-flex;
   }
+}
 
-  main,
-  .landing-main-container {
-    padding-top: 0px !important;
+@media (max-width: 585px) {
+  .landing-page-header {
+    padding: 16px 30px;
   }
 }
 
 @media (max-width: 480px) {
   .landing-page-header {
-    padding: 10px 16px;
+    padding: 16px 30px;
   }
 
   .landing-page-header .brand-name h1 {
-    font-size: 1.8rem;
+    font-size: 1.7rem;
   }
 
-  .right-header-content i.ri-menu-5-line {
+  .menu-toggle {
     font-size: 2rem;
   }
 
-  .mobile-menu {
-    width: 85%;
-    padding: 55px 20px 25px;
-  }
-
   .menu-pages p {
-    font-size: 1.2rem;
-  }
-
-  .menu-close {
-    font-size: 24px;
-    top: 18px;
-    right: 20px;
-  }
-
-  main,
-  .landing-main-container {
-    padding-top: 5px !important;
+    font-size: 1.05rem;
   }
 }
 
-/* Landscape mode fix for mobile */
+@media (max-width: 380px) {
+  .landing-page-header {
+    padding: 8px 12px;
+  }
+}
+
 @media (max-width: 768px) and (orientation: landscape) {
-  .mobile-menu {
-    padding: 40px 20px 20px;
-    gap: 20px;
+  .landing-page-header {
+    padding: 8px 24px;
   }
 
   .menu-pages {
@@ -346,7 +274,7 @@ main,
   }
 
   .menu-pages p {
-    font-size: 1.1rem;
+    font-size: 1rem;
     padding: 6px 0;
   }
 }

@@ -1,13 +1,15 @@
 import "../css/pages/Dashboard.css";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import SlideMenu from "../components/navigation/SlideMenu.jsx";
+import { dashboardVideos } from "../utils/videoSamples.js";
 
 const Dashboard = () => {
+  const navigate = useNavigate();
   const [selectedVideo, setSelectedVideo] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [projectOpen, setProjectOpen] = useState(true);          // for sidebar (not used here, but kept for consistency)
-  const [mobileProjectOpen, setMobileProjectOpen] = useState(true); // for mobile menu
+  const [mobileProjectOpen, setMobileProjectOpen] = useState(true);
 
-  // Sample projects (shared between sidebar and mobile menu)
   const [projects] = useState([
     { id: 1, name: "Summer Campaign", icon: "ri-video-line" },
     { id: 2, name: "Product Launch", icon: "ri-rocket-line" },
@@ -23,21 +25,12 @@ const Dashboard = () => {
     { id: 12, name: "Event Highlights", icon: "ri-calendar-event-line" },
   ]);
 
-  // Lock body scroll when menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, [mobileMenuOpen]);
-
   const handleVideoUpload = (e) => {
     const file = e.target.files[0];
     if (file && file.type.startsWith("video/")) {
+      if (selectedVideo) {
+        URL.revokeObjectURL(selectedVideo);
+      }
       const videoUrl = URL.createObjectURL(file);
       setSelectedVideo(videoUrl);
     }
@@ -50,87 +43,78 @@ const Dashboard = () => {
     }
   };
 
-  const toggleMobileMenu = () => setMobileMenuOpen(!mobileMenuOpen);
+  const toggleMobileMenu = () => setMobileMenuOpen((value) => !value);
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
     <div className="dashboard-main">
-      {/* Mobile Header */}
       <div className="dashboard-header">
         <div className="logo">
-          <h1>V<span>E</span>XO</h1>
+          <h1>
+            V<span>E</span>XO
+          </h1>
         </div>
-        <div className="menu-icon" onClick={toggleMobileMenu}>
+        <button
+          type="button"
+          className="menu-icon"
+          onClick={toggleMobileMenu}
+          aria-label="Open menu"
+          aria-expanded={mobileMenuOpen}
+        >
           <i className="ri-menu-5-line"></i>
-        </div>
-      </div>
-
-      {/* Mobile Menu Overlay */}
-      <div
-        className={`mobile-menu-overlay ${mobileMenuOpen ? "open" : ""}`}
-        onClick={closeMobileMenu}
-      ></div>
-
-      {/* Mobile Menu Panel */}
-      <div className={`mobile-menu-panel ${mobileMenuOpen ? "open" : ""}`}>
-        <button className="close-menu" onClick={closeMobileMenu}>
-          <i className="ri-close-line"></i>
         </button>
-
-        <div className="mobile-menu-content">
-          {/* New Project */}
-          <div className="mobile-new-project">
-            <button className="new-project-btn">
-              <i className="ri-add-circle-line"></i>
-              New Project
-            </button>
-          </div>
-
-          {/* Your Projects (expandable) */}
-          <div className="mobile-user-projects">
-            <p
-              className="projects-label"
-              onClick={() => setMobileProjectOpen(!mobileProjectOpen)}
-              aria-expanded={mobileProjectOpen}
-            >
-              Your Projects
-              <i className={mobileProjectOpen ? "ri-arrow-down-s-line" : "ri-arrow-right-s-line"}></i>
-            </p>
-
-            {mobileProjectOpen && (
-              <div className="mobile-projects-list">
-                {projects.map((project) => (
-                  <div key={project.id} className="mobile-project-item">
-                    <i className={project.icon}></i>
-                    <span>{project.name}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Settings */}
-          <div className="mobile-setting">
-            <p>
-              <i className="ri-settings-line"></i>
-              Settings
-            </p>
-          </div>
-        </div>
       </div>
 
-      {/* Intro - Landing Page Style */}
+      <SlideMenu isOpen={mobileMenuOpen} onClose={closeMobileMenu}>
+        <div className="mobile-new-project">
+          <button type="button" className="new-project-btn">
+            <i className="ri-quill-pen-ai-fill"></i>
+            New Project
+          </button>
+        </div>
+
+        <div className="mobile-user-projects">
+          <p
+            className="projects-label"
+            onClick={() => setMobileProjectOpen((value) => !value)}
+            aria-expanded={mobileProjectOpen}
+          >
+            Your Projects
+            <i
+              className={
+                mobileProjectOpen ? "ri-arrow-down-s-line" : "ri-arrow-right-s-line"
+              }
+            ></i>
+          </p>
+
+          {mobileProjectOpen && (
+            <div className="mobile-projects-list">
+              {projects.map((project) => (
+                <div key={project.id} className="mobile-project-item">
+                  <i className={project.icon}></i>
+                  <span>{project.name}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="mobile-setting">
+          <p>
+            <i className="ri-settings-line"></i>
+            Settings
+          </p>
+        </div>
+      </SlideMenu>
+
       <div className="dashboard-intro">
         <h1>
           Upload Your Videos And AI Creates <span>Viral Shorts</span> Fast! and easily.
         </h1>
       </div>
 
-      {/* Prompt Area */}
       <div className="prompt-area">
-        <textarea 
-          placeholder="Example: Find best moments from this video and create viral short clip under 30 seconds with strong hook..."
-        ></textarea>
+        <textarea placeholder="Example: Find best moments from this video and create viral short clip under 30 seconds with strong hook..."></textarea>
 
         <div className="prompt-actions">
           <label className="prompt-add-btn">
@@ -138,7 +122,11 @@ const Dashboard = () => {
             <input type="file" accept="video/*" onChange={handleVideoUpload} />
           </label>
 
-          <button className="prompt-submit-btn">
+          <button
+            type="button"
+            className="prompt-submit-btn"
+            onClick={() => navigate("/dashboard/editor")}
+          >
             <i className="ri-arrow-right-line"></i>
           </button>
         </div>
@@ -146,23 +134,19 @@ const Dashboard = () => {
         {selectedVideo && (
           <div className="video-preview">
             <video src={selectedVideo}></video>
-            <button className="remove-video-btn" onClick={removeVideo}>
-              ×
+            <button type="button" className="remove-video-btn" onClick={removeVideo}>
+              x
             </button>
           </div>
         )}
       </div>
 
-      {/* Best Videos */}
       <div className="dashboard-best-videos">
         <h1>Best Videos</h1>
         <div className="videos-grid">
-          <video></video>
-          <video></video>
-          <video></video>
-          <video></video>
-          <video></video>
-          <video></video>
+          {dashboardVideos.map((src) => (
+            <video key={src} src={src} muted loop playsInline autoPlay preload="auto" />
+          ))}
         </div>
       </div>
     </div>

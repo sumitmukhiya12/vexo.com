@@ -18,7 +18,7 @@ const LandingPageFooter = () => {
         </div>
       </div>
       <div className="footer-bottom">
-        <p>© 2026 <span>VEXO</span>. All Rights Reserved.</p>
+        <p>&copy; 2026 <span>VEXO</span>. All Rights Reserved.</p>
       </div>
     </footer>
   );

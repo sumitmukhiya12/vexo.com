@@ -7,17 +7,14 @@ const LandingPage = () => {
   return (
     <>
       <div className="landing-page">
-        {/* header */}
-        <header className="landing-page-header">
+        <header className="landing-page-header-shell">
           <LandingPageHeader />
         </header>
 
-        {/* main */}
         <main className="landing-page-main">
           <LandingPageMain />
         </main>
 
-        {/* footer */}
         <footer className="landing-page-footer">
           <LandingPageFooter />
         </footer>

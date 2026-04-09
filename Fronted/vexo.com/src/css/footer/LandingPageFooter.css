@@ -1,26 +1,23 @@
-/* Reset */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* Footer Container */
 .landing-footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: linear-gradient(135deg, #0a0a0a 0%, #0f0f0f 100%);
+  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-strong) 100%);
   padding: 60px 20px 40px;
   gap: 40px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-body);
   border-top-left-radius: 30px;
   border-top-right-radius: 30px;
   margin-top: 60px;
   width: 100%;
 }
 
-/* Top Section: Pages + Social */
 .footer-top {
   display: flex;
   flex-direction: column;
@@ -30,7 +27,6 @@
   max-width: 1200px;
 }
 
-/* Pages container */
 .footer-pages {
   display: flex;
   align-items: center;
@@ -40,7 +36,7 @@
 }
 
 .footer-pages p {
-  color: #ffffff;
+  color: var(--color-text);
   cursor: pointer;
   font-weight: 500;
   font-size: 1rem;
@@ -49,20 +45,18 @@
   padding: 5px 0;
 }
 
-/* Consistent hover color for all pages */
 .footer-pages p:hover {
-  color: #00ff9d;
+  color: var(--color-accent);
 }
 
-/* Underline effect on hover */
 .footer-pages p::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   left: 50%;
   width: 0;
   height: 2px;
-  background-color: #00ff9d;
+  background-color: var(--color-accent);
   transition: all 0.3s ease;
   transform: translateX(-50%);
 }
@@ -71,7 +65,6 @@
   width: 100%;
 }
 
-/* Social links */
 .footer-social {
   display: flex;
   align-items: center;
@@ -81,71 +74,62 @@
 
 .footer-social i {
   font-size: 1.8rem;
-  color: #ffffff;
+  color: var(--color-text);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
-/* Consistent hover color for all social icons */
 .footer-social i:hover {
-  color: #00ff9d;
+  color: var(--color-accent);
   transform: translateY(-3px);
 }
 
-/* Bottom copyright */
 .footer-bottom p {
-  color: #888888;
+  color: var(--color-text-muted);
   font-size: 0.85rem;
   text-align: center;
   letter-spacing: 0.5px;
 }
 
-/* VEXO brand in copyright */
 .footer-bottom span {
-  color: #00ff9d;
+  color: var(--color-accent);
   font-weight: 600;
 }
 
-/* ========================
-   Responsive Design - BIGGER ELEMENTS ON MOBILE
-======================== */
-
-/* Tablet (768px - 992px) */
 @media (min-width: 768px) and (max-width: 992px) {
   .landing-footer {
     padding: 50px 20px 35px;
     gap: 35px;
-    margin-top: 50px;
+    margin-top: 40px;
     border-top-left-radius: 25px;
     border-top-right-radius: 25px;
   }
-  
+
   .footer-top {
     gap: 30px;
   }
-  
+
   .footer-pages {
     gap: 35px;
   }
-  
+
   .footer-pages p {
     font-size: 1.1rem;
   }
-  
+
   .footer-social {
     gap: 25px;
   }
-  
+
   .footer-social i {
     font-size: 2rem;
   }
-  
+
   .footer-bottom p {
     font-size: 0.9rem;
   }
 }
 
-/* Small Tablet (585px - 768px) */
 @media (min-width: 585px) and (max-width: 768px) {
   .landing-footer {
     padding: 45px 18px 30px;
@@ -154,104 +138,101 @@
     border-top-left-radius: 25px;
     border-top-right-radius: 25px;
   }
-  
+
   .footer-top {
     gap: 32px;
   }
-  
+
   .footer-pages {
     gap: 35px;
   }
-  
+
   .footer-pages p {
     font-size: 1.2rem;
   }
-  
+
   .footer-social {
     gap: 28px;
   }
-  
+
   .footer-social i {
     font-size: 2.2rem;
   }
-  
+
   .footer-bottom p {
     font-size: 0.95rem;
   }
 }
 
-/* Mobile Landscape (480px - 585px) */
 @media (min-width: 480px) and (max-width: 585px) {
   .landing-footer {
     padding: 45px 16px 35px;
     gap: 38px;
-    margin-top: 45px;
+    margin-top: 20px;
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
   }
-  
+
   .footer-top {
     gap: 35px;
   }
-  
+
   .footer-pages {
     gap: 35px;
   }
-  
+
   .footer-pages p {
     font-size: 1.3rem;
   }
-  
+
   .footer-social {
     gap: 32px;
   }
-  
+
   .footer-social i {
     font-size: 2.4rem;
   }
-  
+
   .footer-bottom p {
     font-size: 1rem;
   }
 }
 
-/* Mobile Portrait (up to 480px) - BIGGER ELEMENTS */
 @media (max-width: 480px) {
   .landing-footer {
     padding: 50px 15px 40px;
     gap: 45px;
-    margin-top: 40px;
+    margin-top: 10px;
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
   }
-  
+
   .footer-top {
     gap: 20px;
   }
-  
+
   .footer-pages {
     gap: 15px;
   }
-  
+
   .footer-pages p {
     font-size: 1.3rem;
     padding: 8px 0;
   }
-  
+
   .footer-social {
     gap: 35px;
   }
-  
+
   .footer-social i {
     font-size: 2rem;
   }
-  
+
   .footer-bottom p {
     font-size: 1rem;
   }
 }
 
-/* Extra Small Mobile (up to 380px) */
 @media (max-width: 380px) {
   .landing-footer {
     padding: 45px 12px 35px;
@@ -260,34 +241,33 @@
     border-top-left-radius: 18px;
     border-top-right-radius: 18px;
   }
-  
+
   .footer-top {
     gap: 38px;
   }
-  
+
   .footer-pages {
     gap: 28px;
   }
-  
+
   .footer-pages p {
     font-size: 1.3rem;
     padding: 8px 0;
   }
-  
+
   .footer-social {
     gap: 32px;
   }
-  
+
   .footer-social i {
     font-size: 2.2rem;
   }
-  
+
   .footer-bottom p {
     font-size: 1rem;
   }
 }
 
-/* Landscape orientation on mobile */
 @media (max-width: 768px) and (orientation: landscape) {
   .landing-footer {
     padding: 35px 20px 25px;
@@ -296,41 +276,40 @@
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
   }
-  
+
   .footer-top {
     gap: 25px;
   }
-  
+
   .footer-pages {
     gap: 30px;
   }
-  
+
   .footer-pages p {
     font-size: 1.2rem;
   }
-  
+
   .footer-social {
     gap: 28px;
   }
-  
+
   .footer-social i {
     font-size: 2.2rem;
   }
-  
+
   .footer-bottom p {
     font-size: 1.3rem;
   }
 }
 
-/* Hover effects for touch devices */
 @media (hover: none) {
   .footer-pages p:active {
-    color: #00ff9d;
+    color: var(--color-accent);
     transform: scale(0.98);
   }
-  
+
   .footer-social i:active {
-    color: #00ff9d;
+    color: var(--color-accent);
     transform: scale(0.95);
   }
 }

@@ -1,25 +1,12 @@
-/* importing google fonts */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
-
-/* root variables */
-:root {
-  --background-color: #000000;
-  --page-fonts-color: #ffffff;
-  --page-fonts-style: "Poppins", sans-serif;
-  --sidebar-background: #151515;
-}
-
-/* main layout wrapper */
 .dashboard-layout {
   display: flex;
   width: 100%;
-  min-height: 100vh; /* grows with content */
-  background-color: var(--background-color);
-  font-family: var(--page-fonts-style);
-  color: var(--page-fonts-color);
+  min-height: 100vh;
+  background: var(--color-bg);
+  font-family: var(--font-body);
+  color: var(--color-text);
 }
 
-/* sidebar */
 .dashboard-layout .sidebar {
   width: 280px;
   position: sticky;
@@ -27,17 +14,17 @@
   align-self: flex-start;
   height: 100vh;
   overflow-y: auto;
+  overflow-x: hidden;
   flex-shrink: 0;
-  background: linear-gradient(180deg, #0f0f0f 0%, #0a0a0a 100%);
+  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-bg) 100%);
 }
 
-/* main content area (Outlet renders pages here) */
 .dashboard-layout .dashboard-main {
   flex: 1;
 }
 @media (max-width: 768px) {
   .dashboard-layout .sidebar {
     display: none;
-    width: 0px;
+    width: 0;
   }
 }
